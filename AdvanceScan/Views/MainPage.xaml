@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdvanceScan.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20,0"
+            Spacing="20">
+            <Border Stroke="Gray" StrokeShape="Ellipse" HeightRequest="120" Margin="20"
+        WidthRequest="120">
+                <Image
+                Source="scan.png"
+                HeightRequest="125"
+                Aspect="AspectFit" />
+            </Border>
+            <Label
+                Text="Advance Scan!"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Welcome to Advance Barcode Scanning App"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2" />
+            <Label Text="Output File Name:"></Label>
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10">
+                <Entry Placeholder="Enter output file name" HeightRequest="60" Text="{Binding OutPutFileName}" HorizontalTextAlignment="Center" ClearButtonVisibility="WhileEditing"></Entry>
+            </Border>
+            <Button
+                Text="Next" Command="{Binding NextCommand}"
+                HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

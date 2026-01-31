@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdvanceScan.Views.ScanningPage"
+             Title="Scan">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding ExportCsvCommand}" Text="Share Csv" IsDestructive="True"
+                     Order="Primary"
+                     Priority="0" />
+        <ToolbarItem Command="{Binding ExportTxtCommand}" Text="Share Txt"
+              Order="Secondary"
+              Priority="1" />
+        <ToolbarItem Command="{Binding ResetDataCommand}" Text="Reset Data"
+        Order="Secondary"
+        Priority="2" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label 
+            Text="Scan your parcel here and download the output file!" FontSize="Large" HorizontalTextAlignment="Center"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Label Text="Scan" FontSize="Medium" Margin="0,10,0,0"></Label>
+        <Border Stroke="Gray" StrokeShape="RoundRectangle 10">
+           
+            <!-- Scanner Input -->
+            <Entry x:Name="ScannerEntry" Placeholder="Scan barcode here" HeightRequest="50" HorizontalTextAlignment="Center"
+               Text="{Binding ScannedInput}"
+               ReturnType="Done" />
+        </Border>
+        <Label Text="Scan Preview" FontSize="Medium" Margin="0,10,0,0"></Label>
+        <Border Stroke="Gray" StrokeShape="RoundRectangle 10">
+           
+            <!-- Display Scanned Result -->
+            <Entry Placeholder="Scanned result" HeightRequest="50" HorizontalTextAlignment="Center"
+               Text="{Binding ScannedResult}"
+               IsReadOnly="True" />
+        </Border>
+
+        <Label FontAttributes="Bold" FontSize="Large" Margin="0,10,0,0">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="Total Count: "   FontAttributes="Bold"/>
+                    <!-- Binds to the property and displays the value in a different span -->
+                    <Span Text="{Binding TotalCount}"  FontAttributes="Bold" TextColor="Red"/>
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+        <Button
+      Text="Download CSV File" Command="{Binding ExportCsv1Command}" Margin="0,20,0,0"
+      HorizontalOptions="Fill" />
+        <Button
+Text="Download TXT File" Command="{Binding ExportTxt1Command}" Margin="0,20,0,0"
+HorizontalOptions="Fill" />
+    </VerticalStackLayout>
+</ContentPage>
