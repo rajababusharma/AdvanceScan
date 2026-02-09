@@ -19,11 +19,13 @@ namespace AdvanceScan.Services
             var scans = await _databaseService.GetScansAsync();
 
             var sb = new StringBuilder();
-            sb.AppendLine("Id,Barcode,ScanTime");
+            //sb.AppendLine("Id,Barcode,ScanTime");
+            sb.AppendLine("Barcode");
 
             foreach (var item in scans)
             {
-                sb.AppendLine($"{item.Id},{item.Barcode},{item.ScanTime:yyyy-MM-dd HH:mm:ss}");
+                //sb.AppendLine($"{item.Id},{item.Barcode},{item.ScanTime:yyyy-MM-dd HH:mm:ss}");
+                sb.AppendLine(item.Barcode);
             }
           string fileName = await SecureStorageService.GetAsync<string>(Constants.AppConstants.Output_file_name);
           //  string fileName = $"Scans_{DateTime.Now:yyyyMMdd_HHmmss}.csv";
@@ -42,10 +44,11 @@ namespace AdvanceScan.Services
 
             foreach (var item in scans)
             {
-                sb.AppendLine($"ID: {item.Id}");
-                sb.AppendLine($"Barcode: {item.Barcode}");
-                sb.AppendLine($"Time: {item.ScanTime}");
-                sb.AppendLine("---------------------------");
+                //sb.AppendLine($"ID: {item.Id}");
+                //sb.AppendLine($"Barcode: {item.Barcode}");
+                //sb.AppendLine($"Time: {item.ScanTime}");
+                //sb.AppendLine("---------------------------");
+                sb.AppendLine(item.Barcode);
             }
             string fileName = await SecureStorageService.GetAsync<string>(Constants.AppConstants.Output_file_name);
           //  string fileName = $"Scans_{DateTime.Now:yyyyMMdd_HHmmss}.txt";
@@ -61,11 +64,11 @@ namespace AdvanceScan.Services
             var scans = await _databaseService.GetScansAsync();
 
             var sb = new StringBuilder();
-            sb.AppendLine("Id,Barcode,ScanTime");
-
+            //sb.AppendLine("Id,Barcode,ScanTime");
+            sb.AppendLine("Barcode");
             foreach (var item in scans)
-                sb.AppendLine($"{item.Id},{item.Barcode},{item.ScanTime:yyyy-MM-dd HH:mm:ss}");
-
+                //sb.AppendLine($"{item.Id},{item.Barcode},{item.ScanTime:yyyy-MM-dd HH:mm:ss}");
+                sb.AppendLine(item.Barcode);
             return sb.ToString();
         }
 
@@ -77,10 +80,11 @@ namespace AdvanceScan.Services
 
             foreach (var item in scans)
             {
-                sb.AppendLine($"ID: {item.Id}");
-                sb.AppendLine($"Barcode: {item.Barcode}");
-                sb.AppendLine($"Time: {item.ScanTime}");
-                sb.AppendLine("---------------------------");
+                //sb.AppendLine($"ID: {item.Id}");
+                //sb.AppendLine($"Barcode: {item.Barcode}");
+                //sb.AppendLine($"Time: {item.ScanTime}");
+                //sb.AppendLine("---------------------------");
+                sb.AppendLine(item.Barcode);
             }
 
             return sb.ToString();

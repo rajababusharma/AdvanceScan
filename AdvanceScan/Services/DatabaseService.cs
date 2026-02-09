@@ -33,23 +33,24 @@ namespace AdvanceScan.Services
 
         }
 
-        public Task<ScanItem> GetAsync(string barcode)
+        public async Task<ScanItem> GetAsync(string barcode)
         {
-            return _database.Table<ScanItem>()
+            return await _database.Table<ScanItem>()
                             .Where(x => x.Barcode == barcode)
                             .FirstOrDefaultAsync();
         }
 
-        public Task<List<ScanItem>> GetScansAsync()
+        public async Task<List<ScanItem>> GetScansAsync()
         {
-            return _database.Table<ScanItem>()
-                            .OrderByDescending(x => x.ScanTime)
-                            .ToListAsync();
+            //return _database.Table<ScanItem>()
+            //                .OrderByDescending(x => x.ScanTime)
+            //                .ToListAsync();
+            return await _database.Table<ScanItem>().ToListAsync();
         }
 
-        public Task<int> DeleteAllAsync()
+        public async Task<int> DeleteAllAsync()
         {
-            return _database.DeleteAllAsync<ScanItem>();
+            return await _database.DeleteAllAsync<ScanItem>();
         }
     }
 }

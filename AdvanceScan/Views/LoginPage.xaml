@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdvanceScan.Views.LoginPage"
+             Title="Login">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+            <Border Stroke="Gray" StrokeShape="Ellipse" HeightRequest="120" Margin="20"
+WidthRequest="120">
+                <Image
+        Source="scan.png"
+        HeightRequest="125"
+        Aspect="AspectFit" />
+            </Border>
+            <Label Text="Welcome to Advance Barcode Scan App"
+                   FontSize="28"
+                   HorizontalOptions="Center" />
+
+            <Entry Placeholder="User Nmae" ClearButtonVisibility="WhileEditing"
+                   Text="{Binding UserName}" 
+                   Keyboard="Email"/>
+
+            <Entry Placeholder="Password" ClearButtonVisibility="WhileEditing"
+                   Text="{Binding Password}"
+                   IsPassword="True"/>
+
+            <Button Text="Login"
+                    Command="{Binding LoginCommand}" />
+
+
+
+            <ActivityIndicator IsVisible="{Binding IsBusy}"
+                               IsRunning="{Binding IsBusy}" />
+
+            <Label Text="{Binding Message}"
+                   TextColor="Red"
+                   HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -9,10 +9,11 @@ namespace AdvanceScan.Models
 {
     public class ScanItem
     {
-        [PrimaryKey, AutoIncrement]
-        public int Id { get; set; }
+        //[PrimaryKey, AutoIncrement]
+        //public int Id { get; set; }
 
+        //public string Barcode { get; set; }
+        //public DateTime ScanTime { get; set; }
         public string Barcode { get; set; }
-        public DateTime ScanTime { get; set; }
     }
 }

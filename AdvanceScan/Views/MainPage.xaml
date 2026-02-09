@@ -5,31 +5,31 @@
 
     <ScrollView>
         <VerticalStackLayout
-            Padding="20,0"
-            Spacing="20">
+      Padding="20,0"
+      Spacing="20">
             <Border Stroke="Gray" StrokeShape="Ellipse" HeightRequest="120" Margin="20"
-        WidthRequest="120">
+WidthRequest="120">
                 <Image
-                Source="scan.png"
-                HeightRequest="125"
-                Aspect="AspectFit" />
+        Source="scan.png"
+        HeightRequest="125"
+        Aspect="AspectFit" />
             </Border>
             <Label
-                Text="Advance Scan!"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
+          Text="Advance Scan!"
+          Style="{StaticResource Headline}"
+          SemanticProperties.HeadingLevel="Level1" />
 
             <Label
-                Text="Welcome to Advance Barcode Scanning App"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2" />
+          Text="Welcome to Advance Barcode Scanning App"
+          Style="{StaticResource SubHeadline}"
+          SemanticProperties.HeadingLevel="Level2" />
             <Label Text="Output File Name:"></Label>
             <Border Stroke="Gray" StrokeShape="RoundRectangle 10">
                 <Entry Placeholder="Enter output file name" HeightRequest="60" Text="{Binding OutPutFileName}" HorizontalTextAlignment="Center" ClearButtonVisibility="WhileEditing"></Entry>
             </Border>
             <Button
-                Text="Next" Command="{Binding NextCommand}"
-                HorizontalOptions="Fill" />
+          Text="Next" Command="{Binding NextCommand}"
+          HorizontalOptions="Fill" />
         </VerticalStackLayout>
     </ScrollView>
 

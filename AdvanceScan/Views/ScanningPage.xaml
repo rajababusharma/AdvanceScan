@@ -3,16 +3,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AdvanceScan.Views.ScanningPage"
              Title="Scan">
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding BackCommand}" />
+    </Shell.BackButtonBehavior>
     <ContentPage.ToolbarItems>
-        <ToolbarItem Command="{Binding ExportCsvCommand}" Text="Share Csv" IsDestructive="True"
+        <!--<ToolbarItem Command="{Binding ExportCsvCommand}" Text="Share Csv" IsDestructive="True"
                      Order="Primary"
-                     Priority="0" />
+                     Priority="0" />-->
         <ToolbarItem Command="{Binding ExportTxtCommand}" Text="Share Txt"
-              Order="Secondary"
-              Priority="1" />
+              Order="Primary"
+              Priority="0" />
         <ToolbarItem Command="{Binding ResetDataCommand}" Text="Reset Data"
         Order="Secondary"
-        Priority="2" />
+        Priority="1" />
+        <ToolbarItem Command="{Binding LogoutCommand}" Text="Logout"
+ Order="Secondary"
+ Priority="2" />
     </ContentPage.ToolbarItems>
 
     <VerticalStackLayout Padding="20" Spacing="15">
@@ -47,9 +53,9 @@
                 </FormattedString>
             </Label.FormattedText>
         </Label>
-        <Button
+        <!--<Button
       Text="Download CSV File" Command="{Binding ExportCsv1Command}" Margin="0,20,0,0"
-      HorizontalOptions="Fill" />
+      HorizontalOptions="Fill" />-->
         <Button
 Text="Download TXT File" Command="{Binding ExportTxt1Command}" Margin="0,20,0,0"
 HorizontalOptions="Fill" />

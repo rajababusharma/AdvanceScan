@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdvanceScan.Views;
+
 #if ANDROID
 using AdvanceScan.Platforms.Android;
 #endif
@@ -79,8 +81,8 @@ namespace AdvanceScan.ViewModels
 
         private async Task GetTotalCount()
         {
-            var scandata = _databaseService.GetScansAsync();
-            TotalCount = scandata.Result.Count.ToString();
+            var scandata =await _databaseService.GetScansAsync();
+            TotalCount = scandata.Count.ToString();
         }
 
         [RelayCommand]
@@ -96,7 +98,7 @@ namespace AdvanceScan.ViewModels
             var item = new ScanItem
             {
                 Barcode = ScannedInput,
-                ScanTime = DateTime.Now
+              //  ScanTime = DateTime.Now
             };
 
             await _databaseService.SaveScanAsync(item);
@@ -147,14 +149,57 @@ namespace AdvanceScan.ViewModels
         [RelayCommand]
         private async Task ResetDataAsync()
         {
-            var status = await _databaseService.DeleteAllAsync();
-            if (status > 0)
+            bool confirm = await Shell.Current.DisplayAlert(
+            "Logout",
+            "Do you really want to delete data?",
+            "Yes",
+            "No");
+
+            if (confirm)
             {
-                await Shell.Current.DisplayAlert("Success", "Data has been cleared sucessfully", "OK");
-               // await GetTotalCount();
+                var status = await _databaseService.DeleteAllAsync();
+                if (status > 0)
+                {
+                    await Shell.Current.DisplayAlert("Success", "Data has been cleared sucessfully", "OK");
+                    // await GetTotalCount();
+                }
+                await GetTotalCount();
             }
-            await GetTotalCount();
+
+           
         }
 
+        [RelayCommand]
+        private async Task LogoutAsync()
+        {
+            bool confirm = await Shell.Current.DisplayAlert(
+                "Logout",
+                "Do you really want to logout?",
+                "Yes",
+                "No"
+            );
+
+            if (confirm)
+            {
+                // Logout logic
+                Application.Current.MainPage = new NavigationPage(new LoginPage());
+            }
+
+           
+        }
+
+        [RelayCommand]
+        private async Task BackAsync()
+        {
+            // Put your custom logic here, e.g., show a confirmation dialog
+            bool yes = await Shell.Current.DisplayAlert("Confirm", "Do you want to download output file now?", "Yes", "Later");
+            if (yes)
+            {
+                ExportTxt1Command.Execute(null);
+                // Perform the actual navigation
+              
+            }
+            await Shell.Current.GoToAsync("..");
+        }
     }
 }
